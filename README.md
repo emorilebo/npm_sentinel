@@ -3,16 +3,17 @@
 [![Crates.io](https://img.shields.io/crates/v/npm_sentinel.svg)](https://crates.io/crates/npm_sentinel)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**npm-sentinel** is a lightweight, Rust-based CLI tool designed to help developers and security researchers detect supply chain attacks in npm packages. It analyzes `package.json` files for suspicious lifecycle scripts and checks the npm registry for potential typosquatting or recently compromised packages.
+**npm-sentinel** is a professional-grade security tool designed to protect your development environment from supply chain attacks. By analyzing `package.json` lifecycle scripts and cross-referencing with the npm registry, it acts as an early warning system against malicious dependencies.
 
-Inspired by attacks like [Shai Hulud 2.0](https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack), `npm-sentinel` aims to be a first line of defense against malicious dependencies.
+> "In a world of compromised packages, be the sentinel."
 
-## Features
+## Why npm-sentinel?
 
--   **Lifecycle Script Analysis**: Scans `preinstall`, `install`, `postinstall`, and other scripts for suspicious commands (e.g., `curl`, `wget`, `| bash`, encoded strings).
--   **Registry Metadata Check**: Fetches package creation and modification dates from the npm registry to help identify newly created packages (often used in typosquatting).
--   **Fast & Safe**: Built with Rust for high performance and memory safety.
--   **CI/CD Friendly**: Returns exit codes suitable for integration into pipelines (coming soon).
+Supply chain attacks like **Shai Hulud 2.0** are on the rise, leveraging malicious `preinstall` and `postinstall` scripts to steal credentials and compromise CI/CD pipelines. `npm-sentinel` helps you:
+
+-   **Detect Malicious Scripts**: Instantly flag suspicious commands (`curl`, `wget`, `| bash`, encoded payloads) before you install.
+-   **Identify Typosquatting**: Warns you about newly created packages that mimic popular libraries.
+-   **Audit Dependencies**: fast, offline-capable scanning of your local projects.
 
 ## Installation
 
@@ -30,20 +31,28 @@ cargo build --release
 
 ## Usage
 
-Run `npm-sentinel` against a local directory or a specific `package.json` file:
+`npm-sentinel` is designed for simplicity and speed.
 
+### Basic Scan
+Analyze the current directory for threats:
 ```bash
-# Analyze the current directory
 npm-sentinel
-
-# Analyze a specific path
-npm-sentinel --path /path/to/project
-
-# Analyze a specific package.json
-npm-sentinel --path /path/to/project/package.json
 ```
 
-### Example Output
+### Targeted Scan
+Analyze a specific project or file:
+```bash
+npm-sentinel --path /path/to/project
+npm-sentinel --path /path/to/package.json
+```
+
+### Verbose Mode
+Get detailed output about every lifecycle script found:
+```bash
+npm-sentinel --verbose
+```
+
+## Example Output
 
 ```text
 npm-sentinel: Starting analysis...
@@ -57,13 +66,7 @@ Checking registry for 'suspicious-lib'...
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1.  Fork the repository.
-2.  Create your feature branch (`git checkout -b feature/amazing-feature`).
-3.  Commit your changes (`git commit -m 'Add some amazing feature'`).
-4.  Push to the branch (`git push origin feature/amazing-feature`).
-5.  Open a Pull Request.
+We welcome contributions! Please see our [CONTRIBUTING.md](CONTRIBUTING.md) (coming soon) or simply fork and submit a PR.
 
 ## License
 

@@ -18,15 +18,17 @@ pub struct PackageJson {
 
 pub struct Analyzer {
     suspicious_patterns: Vec<&'static str>,
+    verbose: bool,
 }
 
 impl Analyzer {
-    pub fn new() -> Self {
+    pub fn new(verbose: bool) -> Self {
         Analyzer {
             suspicious_patterns: vec![
                 "curl", "wget", "base64", "eval", "| bash", "| sh", "cmd.exe", "powershell",
                 "socket", "net", "dns", // common in exfiltration
             ],
+            verbose,
         }
     }
 
@@ -72,7 +74,7 @@ impl Analyzer {
                 }
             }
 
-            if !suspicious && is_lifecycle {
+            if !suspicious && is_lifecycle && self.verbose {
                  println!("    Command: {}", command);
             }
         }

